@@ -2,8 +2,12 @@
   "dependencies": true,
   "device": true,
   "features": "",
+  "force-rlib": true,
   "no-host": "true",
+  "no-std": true,
   "patch": "patches/Android.bp.patch",
   "run": true,
-  "tests": true
+  "tests": true,
+  "vendor-available": false,
+  "product-available": false
 }
