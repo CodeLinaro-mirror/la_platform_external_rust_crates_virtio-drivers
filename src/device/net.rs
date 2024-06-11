@@ -340,7 +340,7 @@ bitflags! {
 
 bitflags! {
     #[derive(Copy, Clone, Debug, Default, Eq, PartialEq)]
-    struct Status: u16 {
+    pub(crate) struct Status: u16 {
         const LINK_UP = 1;
         const ANNOUNCE = 2;
     }
