@@ -212,7 +212,7 @@ mod aarch64_mmio {
                 asm!(
                     "ldrb {value:w}, [{ptr}]",
                     value = out(reg) value[i],
-                    ptr = in(reg) (self as *const u8),
+                    ptr = in(reg) (self as *const u8).add(i),
                 );
             }
             value
