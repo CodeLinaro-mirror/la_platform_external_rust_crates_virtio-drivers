@@ -1,9 +1,9 @@
-diff --git a/src/device/net.rs b/src/device/net.rs
-index b32cd72..c7732a4 100644
---- a/src/device/net.rs
-+++ b/src/device/net.rs
-@@ -340,7 +340,7 @@ bitflags! {
- 
+diff --git a/src/device/net/mod.rs b/src/device/net/mod.rs
+index fa13b44..8375946 100644
+--- a/src/device/net/mod.rs
++++ b/src/device/net/mod.rs
+@@ -82,7 +82,7 @@ bitflags! {
+
  bitflags! {
      #[derive(Copy, Clone, Debug, Default, Eq, PartialEq)]
 -    struct Status: u16 {
@@ -35,7 +35,7 @@ index 0a3014b..52f861e 100644
 +            }
          }
      }
- 
+
 diff --git a/src/volatile.rs b/src/volatile.rs
 index b7059d1..67ebba3 100644
 --- a/src/volatile.rs
@@ -43,14 +43,14 @@ index b7059d1..67ebba3 100644
 @@ -33,12 +33,14 @@ pub trait VolatileReadable<T> {
      unsafe fn vread(self) -> T;
  }
- 
+
 +#[cfg(not(target_arch = "aarch64"))]
  impl<T: Copy> VolatileReadable<T> for *const ReadOnly<T> {
      unsafe fn vread(self) -> T {
          self.read_volatile().0
      }
  }
- 
+
 +#[cfg(not(target_arch = "aarch64"))]
  impl<T: Copy> VolatileReadable<T> for *const Volatile<T> {
      unsafe fn vread(self) -> T {
@@ -58,21 +58,21 @@ index b7059d1..67ebba3 100644
 @@ -51,18 +53,173 @@ pub trait VolatileWritable<T> {
      unsafe fn vwrite(self, value: T);
  }
- 
+
 +#[cfg(not(target_arch = "aarch64"))]
  impl<T: Copy> VolatileWritable<T> for *mut WriteOnly<T> {
      unsafe fn vwrite(self, value: T) {
          (self as *mut T).write_volatile(value)
      }
  }
- 
+
 +#[cfg(not(target_arch = "aarch64"))]
  impl<T: Copy> VolatileWritable<T> for *mut Volatile<T> {
      unsafe fn vwrite(self, value: T) {
          (self as *mut T).write_volatile(value)
      }
  }
- 
+
 +#[cfg(target_arch = "aarch64")]
 +mod aarch64_mmio {
 +    use super::{ReadOnly, Volatile, VolatileReadable, VolatileWritable, WriteOnly};
