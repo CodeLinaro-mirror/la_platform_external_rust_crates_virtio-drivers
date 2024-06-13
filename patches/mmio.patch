@@ -37,7 +37,7 @@ index 0a3014b..52f861e 100644
      }
  
 diff --git a/src/volatile.rs b/src/volatile.rs
-index b7059d1..af7ef27 100644
+index b7059d1..67ebba3 100644
 --- a/src/volatile.rs
 +++ b/src/volatile.rs
 @@ -33,12 +33,14 @@ pub trait VolatileReadable<T> {
@@ -218,7 +218,7 @@ index b7059d1..af7ef27 100644
 +                asm!(
 +                    "ldrb {value:w}, [{ptr}]",
 +                    value = out(reg) value[i],
-+                    ptr = in(reg) (self as *const u8),
++                    ptr = in(reg) (self as *const u8).add(i),
 +                );
 +            }
 +            value
