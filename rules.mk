@@ -15,9 +15,9 @@ MODULE_RUSTFLAGS += \
 
 MODULE_LIBRARY_DEPS := \
 	trusty/user/base/lib/liballoc-rust \
-	external/rust/crates/bitflags \
-	external/rust/crates/log \
-	external/rust/crates/zerocopy \
+	$(call FIND_CRATE,bitflags) \
+	$(call FIND_CRATE,log) \
+	$(call FIND_CRATE,zerocopy) \
 	trusty/user/base/lib/libcompiler_builtins-rust \
 	trusty/user/base/lib/libcore-rust
 
