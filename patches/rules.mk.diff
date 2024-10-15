@@ -1,12 +1,12 @@
-diff --git a/rules.mk b/rules.mk
-index fe61b75..f43c05b 100644
---- a/rules.mk
-+++ b/rules.mk
-@@ -13,6 +13,7 @@ MODULE_RUSTFLAGS += \
- 	--cfg 'feature="default"' \
+diff --git b/rules.mk a/rules.mk
+index 078c0bb..3ccd69f 100644
+--- b/rules.mk
++++ a/rules.mk
+@@ -14,6 +14,7 @@ MODULE_RUSTFLAGS += \
+ 	--cfg 'feature="alloc"'
  
  MODULE_LIBRARY_DEPS := \
 +	trusty/user/base/lib/liballoc-rust \
- 	external/rust/crates/bitflags \
- 	external/rust/crates/log \
- 	external/rust/crates/zerocopy \
+ 	$(call FIND_CRATE,bitflags) \
+ 	$(call FIND_CRATE,log) \
+ 	$(call FIND_CRATE,zerocopy) \
